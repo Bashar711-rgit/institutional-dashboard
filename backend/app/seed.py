@@ -106,7 +106,7 @@ def seed_demo_data(db: Session) -> None:
 
     a = db.scalar(select(Organization).where(Organization.name == ORG_A))
     b = db.scalar(select(Organization).where(Organization.name == ORG_B))
-    if not db.scalar(select(KPIDefinition.id).where(KPIDefinition.org_id == a.id)):
+    if not db.scalar(select(KPIDefinition.id).where(KPIDefinition.org_id == a.id, KPIDefinition.name == "عدد الطلبات")):
         g, r, f = ds_by_sector["government"], ds_by_sector["retail"], ds_by_sector["finance"]
         wait = _kpi(db, a.id, g, "متوسط مدة الانتظار", "avg", "مدة_الانتظار_دقيقة", group="نوع_الخدمة",
                     time="تاريخ_الطلب", target=12, threshold=18, direction="lower_better", unit="دقيقة",
@@ -139,7 +139,7 @@ def seed_demo_data(db: Session) -> None:
                                              {"title": "اتجاه الانتظار الشهري", "chart_type": "line", "mode": "trend",
                                               "agg": "avg", "field": "مدة_الانتظار_دقيقة", "group_field": None,
                                               "time_field": "تاريخ_الطلب", "granularity": "month", "limit": 12}]}))
-    if not db.scalar(select(KPIDefinition.id).where(KPIDefinition.org_id == b.id)):
+    if not db.scalar(select(KPIDefinition.id).where(KPIDefinition.org_id == b.id, KPIDefinition.name == "عدد الزيارات")):
         h, e = ds_by_sector["health"], ds_by_sector["education"]
         er = _kpi(db, b.id, h, "متوسط انتظار الطوارئ", "avg", "wait_minutes", time="visit_date", group="visit_type",
                   filters=[{"field": "department", "op": "eq", "value": "الطوارئ"}], target=20, threshold=30,

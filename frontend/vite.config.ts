@@ -17,6 +17,5 @@ export default defineConfig({
     setupFiles: ['./src/test-setup.ts'],
     include: ['../tests/frontend/*.test.{ts,tsx}', 'src/**/*.test.{ts,tsx}'],
     exclude: ['**/node_modules/**'],
-    server: { deps: { inline: [/.*/] } },
   },
 });
