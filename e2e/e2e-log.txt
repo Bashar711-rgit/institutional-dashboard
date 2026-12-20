@@ -1,0 +1,24 @@
+PASS login page RTL 
+PASS invalid login shows error 
+PASS login succeeds 
+PASS page / "الرئيسية" 1614ms
+PASS page /sources "مصادر البيانات" 1185ms
+PASS page /import "استيراد البيانات" 1162ms
+PASS page /quality "تقرير جودة البيانات" 1162ms
+PASS page /kpis "مؤشرات الأداء" 1164ms
+PASS page /analysis "التحليل التفاعلي" 1179ms
+PASS page /reports "التقارير المحفوظة" 1154ms
+PASS page /alerts "التنبيهات" 1159ms
+PASS page /users "إدارة المستخدمين" 1156ms
+PASS page /organizations "إدارة المؤسسات" 1151ms
+PASS page /roles "الصلاحيات والأدوار" 1163ms
+PASS page /settings "إعدادات النظام" 1151ms
+PASS page /audit "سجل العمليات" 1154ms
+PASS dashboard shows synthetic badge 
+PASS dashboard shows charts (canvas) 4 canvases
+PASS filter change re-queries API 
+PASS upload → quality report 
+PASS switch to English LTR 
+PASS viewer blocked from users page 
+PASS viewer sidebar limited 7 items
+console errors: 1, 5xx: 0

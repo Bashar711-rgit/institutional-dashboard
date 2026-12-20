@@ -1,0 +1,6 @@
+/tmp/seed/synthetic_government.csv: 13,271 rows
+/tmp/seed/synthetic_retail.csv: 22,119 rows
+/tmp/seed/synthetic_education.csv: 581 rows
+/tmp/seed/synthetic_health.csv: 5,161 rows
+/tmp/seed/synthetic_finance.csv: 14,746 rows
+TOTAL: 55,878 rows (expected 55,878)

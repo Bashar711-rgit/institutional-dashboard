@@ -1,0 +1,35 @@
+
+> institutional-dashboard-frontend@1.0.0 pretest
+> node -e "const fs=require('fs');const p='../tests/frontend/node_modules';if(!fs.existsSync(p))fs.symlinkSync('../../frontend/node_modules',p,'dir')"
+
+
+> institutional-dashboard-frontend@1.0.0 test
+> vitest run --reporter=verbose
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90m/home/runner/work/institutional-dashboard/institutional-dashboard/frontend[39m
+
+[90mstderr[2m | ../tests/frontend/components.test.tsx[2m > [22m[2mLogin page[2m > [22m[2mrenders in Arabic RTL by default and switches to English
+[22m[39m⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ [32m✓[39m ../tests/frontend/components.test.tsx[2m > [22mLogin page[2m > [22mrenders in Arabic RTL by default and switches to English
+ [32m✓[39m ../tests/frontend/units.test.ts[2m > [22mi18n[2m > [22mArabic and English dictionaries define the same keys
+ [32m✓[39m ../tests/frontend/units.test.ts[2m > [22mi18n[2m > [22mtranslates and falls back to the key
+ [32m✓[39m ../tests/frontend/units.test.ts[2m > [22mfilters[2m > [22moffers type-appropriate operators
+ [32m✓[39m ../tests/frontend/units.test.ts[2m > [22mfilters[2m > [22mnormalises values for the API
+ [32m✓[39m ../tests/frontend/units.test.ts[2m > [22mfilters[2m > [22mdrops incomplete filters
+ [32m✓[39m ../tests/frontend/units.test.ts[2m > [22mcharts[2m > [22mmirrors the category axis in RTL
+ [32m✓[39m ../tests/frontend/units.test.ts[2m > [22mcharts[2m > [22mbuilds pie data from categories
+ [32m✓[39m ../tests/frontend/units.test.ts[2m > [22mformat & session[2m > [22mformats bytes and percentages
+ [32m✓[39m ../tests/frontend/units.test.ts[2m > [22mformat & session[2m > [22mdiscards expired tokens
+ [32m✓[39m ../tests/frontend/components.test.tsx[2m > [22mLogin page[2m > [22mshows the API error message on invalid credentials
+ [32m✓[39m ../tests/frontend/components.test.tsx[2m > [22mLogin page[2m > [22mstores the session after a successful login
+ [32m✓[39m ../tests/frontend/components.test.tsx[2m > [22mFilterBuilder[2m > [22madds a filter row with type-specific operators
+ [32m✓[39m ../tests/frontend/components.test.tsx[2m > [22mDataTable[2m > [22mrenders rows and paginates
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m14 passed[39m[22m[90m (14)[39m
+[2m   Start at [22m 03:44:13
+[2m   Duration [22m 1.07s[2m (transform 208ms, setup 114ms, collect 744ms, tests 189ms, environment 492ms, prepare 181ms)[22m
+

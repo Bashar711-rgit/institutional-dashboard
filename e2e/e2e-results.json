@@ -1,0 +1,125 @@
+{
+  "base": "http://localhost:4173",
+  "checks": [
+    {
+      "name": "login page RTL",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "invalid login shows error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "login succeeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page /",
+      "ok": true,
+      "detail": "\"الرئيسية\" 1614ms"
+    },
+    {
+      "name": "page /sources",
+      "ok": true,
+      "detail": "\"مصادر البيانات\" 1185ms"
+    },
+    {
+      "name": "page /import",
+      "ok": true,
+      "detail": "\"استيراد البيانات\" 1162ms"
+    },
+    {
+      "name": "page /quality",
+      "ok": true,
+      "detail": "\"تقرير جودة البيانات\" 1162ms"
+    },
+    {
+      "name": "page /kpis",
+      "ok": true,
+      "detail": "\"مؤشرات الأداء\" 1164ms"
+    },
+    {
+      "name": "page /analysis",
+      "ok": true,
+      "detail": "\"التحليل التفاعلي\" 1179ms"
+    },
+    {
+      "name": "page /reports",
+      "ok": true,
+      "detail": "\"التقارير المحفوظة\" 1154ms"
+    },
+    {
+      "name": "page /alerts",
+      "ok": true,
+      "detail": "\"التنبيهات\" 1159ms"
+    },
+    {
+      "name": "page /users",
+      "ok": true,
+      "detail": "\"إدارة المستخدمين\" 1156ms"
+    },
+    {
+      "name": "page /organizations",
+      "ok": true,
+      "detail": "\"إدارة المؤسسات\" 1151ms"
+    },
+    {
+      "name": "page /roles",
+      "ok": true,
+      "detail": "\"الصلاحيات والأدوار\" 1163ms"
+    },
+    {
+      "name": "page /settings",
+      "ok": true,
+      "detail": "\"إعدادات النظام\" 1151ms"
+    },
+    {
+      "name": "page /audit",
+      "ok": true,
+      "detail": "\"سجل العمليات\" 1154ms"
+    },
+    {
+      "name": "dashboard shows synthetic badge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dashboard shows charts (canvas)",
+      "ok": true,
+      "detail": "4 canvases"
+    },
+    {
+      "name": "filter change re-queries API",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "upload → quality report",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "switch to English LTR",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "viewer blocked from users page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "viewer sidebar limited",
+      "ok": true,
+      "detail": "7 items"
+    }
+  ],
+  "consoleErrors": [
+    "http://localhost:4173/login :: Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ],
+  "failedRequests": [],
+  "ok": true
+}

@@ -1,0 +1,86 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.4, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.12.16/x64/bin/python
+cachedir: .pytest_cache
+rootdir: /home/runner/work/institutional-dashboard/institutional-dashboard
+plugins: anyio-4.16.0
+collecting ... collected 52 items
+
+tests/backend/test_api.py::test_health PASSED                            [  1%]
+tests/backend/test_api.py::test_login_success_returns_jwt_and_permissions PASSED [  3%]
+tests/backend/test_api.py::test_login_wrong_password PASSED              [  5%]
+tests/backend/test_api.py::test_login_unknown_user PASSED                [  7%]
+tests/backend/test_api.py::test_protected_route_requires_token PASSED    [  9%]
+tests/backend/test_api.py::test_invalid_token_rejected PASSED            [ 11%]
+tests/backend/test_api.py::test_tampered_token_rejected PASSED           [ 13%]
+tests/backend/test_api.py::test_password_hash_is_pbkdf2 PASSED           [ 15%]
+tests/backend/test_api.py::test_logout_revokes_token PASSED              [ 17%]
+tests/backend/test_api.py::test_upload_csv_and_quality PASSED            [ 19%]
+tests/backend/test_api.py::test_upload_excel PASSED                      [ 21%]
+tests/backend/test_api.py::test_reject_unsupported_file PASSED           [ 23%]
+tests/backend/test_api.py::test_reject_empty_and_oversized PASSED        [ 25%]
+tests/backend/test_api.py::test_preview_does_not_save PASSED             [ 26%]
+tests/backend/test_api.py::test_duplicate_dataset_name PASSED            [ 28%]
+tests/backend/test_api.py::test_import_log PASSED                        [ 30%]
+tests/backend/test_api.py::test_kpi_crud_and_aggregations PASSED         [ 32%]
+tests/backend/test_api.py::test_kpi_rejects_non_numeric_field PASSED     [ 34%]
+tests/backend/test_api.py::test_filters_change_results PASSED            [ 36%]
+tests/backend/test_api.py::test_charts_breakdown_trend_compare PASSED    [ 38%]
+tests/backend/test_api.py::test_records_drilldown PASSED                 [ 40%]
+tests/backend/test_api.py::test_invalid_filter_field PASSED              [ 42%]
+tests/backend/test_api.py::test_export_csv_and_excel PASSED              [ 44%]
+tests/backend/test_api.py::test_report_lifecycle PASSED                  [ 46%]
+tests/backend/test_api.py::test_alert_rules_trigger_and_resolve PASSED   [ 48%]
+tests/backend/test_api.py::test_viewer_cannot_modify PASSED              [ 50%]
+tests/backend/test_api.py::test_analyst_permissions PASSED               [ 51%]
+tests/backend/test_api.py::test_role_matrix_edit_applies_immediately PASSED [ 53%]
+tests/backend/test_api.py::test_org_isolation PASSED                     [ 55%]
+tests/backend/test_api.py::test_org_header_spoofing_denied PASSED        [ 57%]
+tests/backend/test_api.py::test_login_to_foreign_org_denied PASSED       [ 59%]
+tests/backend/test_api.py::test_superadmin_switch_org PASSED             [ 61%]
+tests/backend/test_api.py::test_user_management PASSED                   [ 63%]
+tests/backend/test_api.py::test_org_management_and_settings PASSED       [ 65%]
+tests/backend/test_api.py::test_dashboard_summary PASSED                 [ 67%]
+tests/backend/test_api.py::test_audit_log_records_actions PASSED         [ 69%]
+tests/backend/test_api.py::test_delete_dataset PASSED                    [ 71%]
+tests/backend/test_api.py::test_sql_injection_style_input_is_inert PASSED [ 73%]
+tests/backend/test_engines.py::test_synthetic_counts_match_thesis PASSED [ 75%]
+tests/backend/test_engines.py::test_synthetic_is_deterministic PASSED    [ 76%]
+tests/backend/test_engines.py::test_quality_detects_injected_defects[government] PASSED [ 78%]
+tests/backend/test_engines.py::test_quality_detects_injected_defects[retail] PASSED [ 80%]
+tests/backend/test_engines.py::test_quality_detects_injected_defects[education] PASSED [ 82%]
+tests/backend/test_engines.py::test_quality_detects_injected_defects[health] PASSED [ 84%]
+tests/backend/test_engines.py::test_quality_detects_injected_defects[finance] PASSED [ 86%]
+tests/backend/test_engines.py::test_type_inference_variants PASSED       [ 88%]
+tests/backend/test_engines.py::test_arabic_numbers_and_cp1256 PASSED     [ 90%]
+tests/backend/test_engines.py::test_type_mismatch_counted_as_inconsistency PASSED [ 92%]
+tests/backend/test_engines.py::test_period_helpers PASSED                [ 94%]
+tests/backend/test_engines.py::test_kpi_status_directions PASSED         [ 96%]
+tests/backend/test_zz_demo_seed.py::test_demo_seed_loads_55878_records PASSED [ 98%]
+tests/backend/test_zz_demo_seed.py::test_demo_kpis_and_alerts_computed_from_data PASSED [100%]
+
+=============================== warnings summary ===============================
+../../../../../opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/starlette/testclient.py:40
+  /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+backend/app/main.py:78
+  /home/runner/work/institutional-dashboard/institutional-dashboard/backend/app/main.py:78: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+../../../../../opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py:4495
+  /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/applications.py:4495: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /home/runner/work/institutional-dashboard/institutional-dashboard/ci-out/backend-junit.xml -
+======================== 52 passed, 3 warnings in 7.05s ========================
