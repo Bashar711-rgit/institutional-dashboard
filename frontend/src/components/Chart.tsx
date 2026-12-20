@@ -48,7 +48,7 @@ export function buildOption(p: Props, opts: { rtl: boolean; dark: boolean; lang:
     type: 'category' as const,
     data: (p.categories || []).map(String),
     inverse: horizontal ? true : opts.rtl,
-    axisLabel: { color: text, hideOverlap: true, ...(horizontal ? { width: 110, overflow: 'truncate' as const } : {}) },
+    axisLabel: { color: text, hideOverlap: (p.categories?.length ?? 0) > 8, interval: (p.categories?.length ?? 0) <= 8 ? 0 : ('auto' as const), ...(horizontal ? { width: 110, overflow: 'truncate' as const } : { width: 90, overflow: 'truncate' as const }) },
     axisLine: { lineStyle: { color: grid } },
     axisTick: { show: false },
   };

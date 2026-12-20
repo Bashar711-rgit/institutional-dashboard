@@ -1,5 +1,5 @@
 import { Download, Play, Save } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Chart, { type ChartKind } from '@/components/Chart';
 import DataTable from '@/components/DataTable';
 import FilterBuilder, { prepareFilters } from '@/components/FilterBuilder';
@@ -83,14 +83,23 @@ export default function Analysis() {
     prev_from: prevFrom || null, prev_to: prevTo || null, page, page_size: 50, columns: mode === 'records' ? columns : null, limit,
   }), [datasetId, mode, agg, field, groupField, seriesField, timeField, granularity, filters, cols, dateFrom, dateTo, prevFrom, prevTo, page, columns, limit]);
 
+  const seq = useRef(0);
   const run = async (q = query) => {
     if (!q.dataset_id) return;
+    const id = ++seq.current; // ignore responses of superseded queries
     setBusy(true);
     setErr(null);
-    try { setResult(await api<Result>('/api/analytics/query', { body: q })); } catch (e) { setErr(e); setResult(null); } finally { setBusy(false); }
+    try {
+      const r = await api<Result>('/api/analytics/query', { body: q });
+      if (id === seq.current) setResult(r);
+    } catch (e) {
+      if (id === seq.current) { setErr(e); setResult(null); }
+    } finally {
+      if (id === seq.current) setBusy(false);
+    }
   };
   // Auto-run when the structure of the query changes (filters are applied with the Run button too).
-  useEffect(() => { if (ds) void run(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [ds, mode, agg, field, groupField, seriesField, timeField, granularity, page, limit]);
+  useEffect(() => { if (ds && (!groupField || ds.columns.some((c) => c.name === groupField))) void run(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [ds, mode, agg, field, groupField, seriesField, timeField, granularity, page, limit]);
 
   const numeric = cols.filter((c) => c.dtype === 'numeric');
   const groups = cols.filter((c) => c.dtype !== 'numeric' || c.unique_count! <= 50);
