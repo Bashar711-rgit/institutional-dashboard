@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session
 
 from .config import settings
 from .database import Base, SessionLocal, engine
-from .models import AlertRule, Dataset, KPIDefinition, Membership, Organization, ReportConfig, SystemState, UserAccount
+from .models import AlertRule, Dataset, ImportLog, KPIDefinition, Membership, Organization, ReportConfig, SystemState, UserAccount
 from .routers.orgs import DEFAULT_SETTINGS, seed_role_permissions
 from .security import hash_password
 from .services import importer, synthetic
@@ -102,6 +102,9 @@ def seed_demo_data(db: Session) -> None:
                              description=f"{meta['name_en']} — generated with seed=42; NOT real data.",
                              category=sector, file_name=f"synthetic_{sector}.csv", file_size=len(content),
                              parsed=parsed, is_synthetic=True)
+        db.add(ImportLog(org_id=org.id, dataset_id=ds.id, dataset_name=ds.name, file_name=ds.file_name,
+                         file_size=ds.file_size, status="success", rows=ds.row_count,
+                         user_id=admin.id if admin else None, message="synthetic demo seed (seed=42)"))
         ds_by_sector[sector] = ds
 
     a = db.scalar(select(Organization).where(Organization.name == ORG_A))

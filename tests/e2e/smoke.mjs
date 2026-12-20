@@ -70,7 +70,7 @@ await page.setInputFiles('[data-testid=file-input]', path.join(out, 'upload.csv'
 await page.waitForSelector('text=الأنواع المستنتجة تلقائيًا');
 await page.screenshot({ path: path.join(out, '20-import-preview.png'), fullPage: true });
 await page.getByLabel('اسم مصدر البيانات').fill('E2E upload');
-await page.click('text=اعتماد وحفظ');
+await page.getByRole('button', { name: 'اعتماد وحفظ' }).click();
 await page.waitForURL(/\/quality\?dataset=\d+/);
 await page.waitForSelector('text=نتائج فحوص الاتساق');
 check('upload → quality report', true);

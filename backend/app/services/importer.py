@@ -225,7 +225,7 @@ def _json_value(v, dtype: str):
             return None
         if pd.isna(ts):
             return None
-        return ts.isoformat()
+        return ts.date().isoformat() if ts == ts.normalize() else ts.isoformat()
     if dtype == "numeric":
         f = float(v)
         return int(f) if f.is_integer() and abs(f) < 2**53 else f
