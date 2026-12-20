@@ -56,7 +56,7 @@ def org_a(org_ids):
 
 @pytest.fixture(scope="session")
 def org_b(org_ids):
-    return next(v for k, v in org_ids.items() if "الثانية" in k)
+    return next(v for k, v in org_ids.items() if "ثانية" in k)
 
 
 SAMPLE_CSV = (

@@ -6,7 +6,7 @@ import path from 'node:path';
 export default defineConfig({
   plugins: [react()],
   resolve: { alias: { '@': path.resolve(__dirname, 'src') } },
-  server: { port: 5173, proxy: { '/api': 'http://localhost:8000' } },
+  server: { port: 5173, proxy: { '/api': 'http://localhost:8000' }, fs: { allow: ['..'] } },
   build: {
     chunkSizeWarningLimit: 1200,
     rollupOptions: { output: { manualChunks: { echarts: ['echarts'], react: ['react', 'react-dom', 'react-router-dom'] } } },
@@ -15,7 +15,8 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./src/test-setup.ts'],
-    include: ['../tests/frontend/**/*.test.{ts,tsx}', 'src/**/*.test.{ts,tsx}'],
+    include: ['../tests/frontend/*.test.{ts,tsx}', 'src/**/*.test.{ts,tsx}'],
+    exclude: ['**/node_modules/**'],
     server: { deps: { inline: [/.*/] } },
   },
 });

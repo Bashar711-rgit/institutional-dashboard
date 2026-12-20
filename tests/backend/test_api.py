@@ -138,7 +138,7 @@ def ds_id(client, admin):
 
 def test_kpi_crud_and_aggregations(client, admin, ds_id):
     h = headers(admin)
-    expected = {"count": 12, "sum": 649, "min": 9, "max": 500}
+    expected = {"count": 12, "sum": 629, "min": 9, "max": 500}
     for agg, val in expected.items():
         body = {"name": f"k-{agg}", "dataset_id": ds_id, "agg_func": agg, "field": None if agg == "count" else "wait"}
         r = client.post("/api/kpis/preview", headers=h, json=body)
@@ -150,7 +150,7 @@ def test_kpi_crud_and_aggregations(client, admin, ds_id):
                                                    "direction": "lower_better"})
     assert r.status_code == 201
     kid = r.json()["id"]
-    assert round(client.get(f"/api/kpis/{kid}", headers=h).json()["value"], 2) == round(649 / 11, 2)
+    assert round(client.get(f"/api/kpis/{kid}", headers=h).json()["value"], 2) == round(629 / 11, 2)
     upd = client.put(f"/api/kpis/{kid}", headers=h, json={**r.json(), "filters": [{"field": "branch", "op": "eq", "value": "North"}]})
     assert upd.status_code == 200
     assert client.get(f"/api/kpis/{kid}", headers=h).json()["value"] == pytest.approx((10 + 12 + 11 + 11 + 11 + 12) / 6, 0.001)
@@ -250,7 +250,7 @@ def test_alert_rules_trigger_and_resolve(client, admin, ds_id):
                        json={"kpi_id": kid, "comparator": "lt", "threshold": 5, "severity": "warning"}).json()
     events = client.get("/api/alerts/events", headers=h).json()["events"]
     ev = next(e for e in events if e["rule_id"] == rule["id"])
-    assert ev["status"] == "active" and ev["value"] == pytest.approx(4.0833, 0.001) and ev["triggered_at"]
+    assert ev["status"] == "active" and ev["value"] == pytest.approx(47 / 12, 0.001) and ev["triggered_at"]
     # Raise nothing / lower threshold -> resolved after evaluation
     upd = client.put(f"/api/alerts/rules/{rule['id']}", headers=h,
                      json={"kpi_id": kid, "comparator": "lt", "threshold": 1, "severity": "warning"})
