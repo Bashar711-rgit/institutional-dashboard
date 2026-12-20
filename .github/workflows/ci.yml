@@ -99,9 +99,60 @@ jobs:
         if: steps.tsc.outcome == 'failure' || steps.vitest.outcome == 'failure' || steps.build.outcome == 'failure'
         run: exit 1
 
+  e2e:
+    runs-on: ubuntu-latest
+    env:
+      DEMO_PASSWORD: E2eDemoPass1
+      SECRET_KEY: e2e-secret
+      DATABASE_URL: sqlite:////tmp/e2e.db
+      CORS_ORIGINS: http://localhost:4173
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements-dev.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install
+        run: |
+          pip install -r backend/requirements.txt
+          cd frontend && npm install --no-audit --no-fund
+          VITE_API_URL=http://localhost:8000 npx vite build
+          cd .. && mkdir e2e-runner && cd e2e-runner && npm init -y >/dev/null && npm install playwright@1.49.1 --no-audit --no-fund && npx playwright install --with-deps chromium
+      - name: Start servers
+        run: |
+          cd backend && nohup uvicorn app.main:app --port 8000 > ../backend.log 2>&1 &
+          cd frontend && nohup npx vite preview --port 4173 --strictPort > ../frontend.log 2>&1 &
+          for i in $(seq 1 90); do curl -sf http://localhost:8000/api/health && break; sleep 2; done
+          curl -sf -X POST http://localhost:8000/api/auth/login -H 'Content-Type: application/json' -d '{"username":"x","password":"y"}' || true
+          for i in $(seq 1 30); do curl -sf http://localhost:4173 >/dev/null && break; sleep 1; done
+      - name: Browser smoke test
+        id: e2e
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          cp tests/e2e/smoke.mjs e2e-runner/
+          cd e2e-runner && node smoke.mjs http://localhost:4173 ../ci-out/e2e 2>&1 | tee ../ci-out-e2e.txt
+      - name: Collect
+        if: always()
+        run: |
+          mkdir -p ci-out/e2e && cp ci-out-e2e.txt ci-out/e2e/e2e-log.txt 2>/dev/null || true
+          cp backend.log ci-out/e2e/backend.log 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-results
+          path: ci-out/
+      - name: Fail if e2e failed
+        if: steps.e2e.outcome == 'failure'
+        run: exit 1
+
   publish-results:
     # Commits the raw CI outputs to the `ci-results` branch so the measured results are reviewable.
-    needs: [backend, frontend]
+    needs: [backend, frontend, e2e]
     if: always() && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
@@ -118,6 +169,7 @@ jobs:
           - run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}
           - backend job: ${{ needs.backend.result }}
           - frontend job: ${{ needs.frontend.result }}
+          - e2e job: ${{ needs.e2e.result }}
           - date (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)
           EOF
           cd out
