@@ -1,0 +1,129 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements-dev.txt
+      - name: Install
+        run: pip install -r backend/requirements-dev.txt
+      - name: Tests (pytest)
+        id: pytest
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          mkdir -p ci-out
+          python -m pytest tests/backend -v --junitxml=ci-out/backend-junit.xml 2>&1 | tee ci-out/backend-tests.txt
+      - name: Export schema & synthetic data stats
+        continue-on-error: true
+        run: |
+          python scripts/export_schema.py postgresql > ci-out/schema_postgresql.sql
+          python scripts/export_schema.py sqlite > ci-out/schema_sqlite.sql
+          python scripts/generate_synthetic_data.py /tmp/seed | tee ci-out/synthetic-data.txt
+      - name: Performance benchmark
+        id: bench
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python tests/performance/bench.py ci-out/performance.json 2>&1 | tee ci-out/performance.txt
+      - name: Postgres smoke test
+        id: pg
+        continue-on-error: true
+        env:
+          PGPASSWORD: postgres
+        run: |
+          set -o pipefail
+          docker run -d --name pg -e POSTGRES_PASSWORD=postgres -p 5432:5432 postgres:17 >/dev/null
+          for i in $(seq 1 30); do docker exec pg pg_isready -U postgres && break; sleep 1; done
+          DATABASE_URL=postgresql://postgres:postgres@localhost:5432/postgres python -m pytest tests/backend -q 2>&1 | tee ci-out/backend-tests-postgres.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: backend-results
+          path: ci-out/
+      - name: Fail if tests failed
+        if: steps.pytest.outcome == 'failure'
+        run: exit 1
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install
+        run: npm install --no-audit --no-fund
+      - name: Typecheck
+        id: tsc
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          mkdir -p ../ci-out
+          npx tsc -b 2>&1 | tee ../ci-out/frontend-typecheck.txt
+      - name: Unit & component tests (vitest)
+        id: vitest
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          npm test -- --reporter=verbose 2>&1 | tee ../ci-out/frontend-tests.txt
+      - name: Build
+        id: build
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          npx vite build 2>&1 | tee ../ci-out/frontend-build.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontend-results
+          path: ci-out/
+      - name: Fail if any step failed
+        if: steps.tsc.outcome == 'failure' || steps.vitest.outcome == 'failure' || steps.build.outcome == 'failure'
+        run: exit 1
+
+  publish-results:
+    # Commits the raw CI outputs to the `ci-results` branch so the measured results are reviewable.
+    needs: [backend, frontend]
+    if: always() && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Commit results
+        run: |
+          set -e
+          mkdir out && cp -r artifacts/*/* out/ 2>/dev/null || true
+          cat > out/SUMMARY.md <<EOF
+          # CI results
+          - commit: ${GITHUB_SHA}
+          - run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}
+          - backend job: ${{ needs.backend.result }}
+          - frontend job: ${{ needs.frontend.result }}
+          - date (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)
+          EOF
+          cd out
+          git init -q -b ci-results
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "CI results for ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" ci-results

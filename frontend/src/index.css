@@ -1,0 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { -webkit-font-smoothing: antialiased; }
+body { font-feature-settings: 'tnum' 0; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+@media print {
+  body { background: #fff !important; color: #000 !important; }
+  .print\:hidden { display: none !important; }
+  main { padding: 0 !important; max-width: none !important; }
+  section { break-inside: avoid; box-shadow: none !important; }
+}
