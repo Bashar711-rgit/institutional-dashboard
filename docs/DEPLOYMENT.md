@@ -5,7 +5,7 @@
 | المكوّن | الخدمة | الجذر في المستودع |
 |--------|-------|------------------|
 | الواجهة (React/Vite) | Vercel — مشروع `institutional-dashboard` | `frontend/` |
-| الخادم (FastAPI) | Vercel Python Functions — مشروع `institutional-dashboard-api` | `backend/` (`index.py` + `vercel.json`) |
+| الخادم (FastAPI) | Vercel Python Functions — مشروع `institutional-dashboard-api` | `backend/` (`index.py`, zero-config FastAPI) |
 | قاعدة البيانات | Render PostgreSQL 17 — `idash-postgres` (Virginia، خطة مجانية) | — |
 
 > نشر الواجهة على Vercel **لا** ينشر الخادم ولا قاعدة البيانات تلقائيًا؛ هي ثلاثة مكونات منفصلة تُربط بمتغيرات البيئة.
@@ -38,7 +38,7 @@
 
 4. Deploy، ثم تحقق: `https://<backend>.vercel.app/api/health` ← `{"status":"ok","database":"postgresql"}` وتوثيق API على `/api/docs`.
 
-**الإقلاع الأول**: أول طلب ينشئ الجداول ويبذر 55,878 سجلًا اصطناعيًا (قفل `pg_advisory_xact_lock` يمنع البذر المزدوج). قد يستغرق هذا الطلب عشرات الثواني؛ `maxDuration` مضبوط على 60 ثانية في `backend/vercel.json`. الطلبات اللاحقة لا تعيد البذر (`system_state.demo_seeded`).
+**الإقلاع الأول**: أول طلب ينشئ الجداول ويبذر 55,878 سجلًا اصطناعيًا (قفل `pg_advisory_xact_lock` يمنع البذر المزدوج). قد يستغرق هذا الطلب عشرات الثواني. الطلبات اللاحقة لا تعيد البذر (`system_state.demo_seeded`).
 
 ## 3) الواجهة على Vercel
 

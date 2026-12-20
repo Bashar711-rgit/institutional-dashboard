@@ -28,7 +28,7 @@
 ## هيكل المستودع
 
 ```
-backend/            FastAPI app (routers / services / models) + Vercel entry (index.py, vercel.json)
+backend/            FastAPI app (routers / services / models) + Vercel entry (index.py)
 frontend/           React + Vite + Tailwind + ECharts (13 pages) + vercel.json
 database/           schema (generated from the ORM) and data notes
 tests/              backend (pytest), frontend (vitest), performance benchmark
