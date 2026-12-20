@@ -29,5 +29,6 @@ def test_demo_kpis_and_alerts_computed_from_data(client):
     assert 10 < names["متوسط مدة الانتظار"]["value"] < 30
     events = client.get("/api/alerts/events?status=active", headers=h).json()["events"]
     assert {e["kpi_name"] for e in events} >= {"متوسط مدة الانتظار", "متوسط رضا المستفيدين"}
-    summary = client.post("/api/dashboard/summary", headers=h, json={"period": "year"}).json()
+    summary = client.post("/api/dashboard/summary", headers=h, json={"period": "year", "kpi_id": names["متوسط مدة الانتظار"]["id"]}).json()
     assert summary["stats"]["synthetic"] is True and summary["charts"]["trend"]["periods"]
+    assert summary["charts"]["comparison"]["previous"]["from"].startswith("2024")
