@@ -97,17 +97,24 @@ export default function Chart(props: Props) {
       const p = params as { name?: string; seriesName?: string };
       if (onSelect.current && p.name !== undefined) onSelect.current(String(p.name), String(p.seriesName ?? ''));
     });
-    const ro = new ResizeObserver(() => chart.resize());
+    let raf = 0;
+    const ro = new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => chart.resize()); });
     ro.observe(ref.current);
     return () => {
       ro.disconnect();
+      cancelAnimationFrame(raf);
       chart.dispose();
       inst.current = null;
     };
   }, []);
 
   useEffect(() => {
-    inst.current?.setOption(buildOption(props, { rtl: dir === 'rtl', dark: theme === 'dark', lang }), true);
+    const chart = inst.current;
+    if (!chart) return;
+    chart.setOption(buildOption(props, { rtl: dir === 'rtl', dark: theme === 'dark', lang }), true);
+    // Layout may have changed (direction / sidebar / theme): re-measure after paint.
+    const id = requestAnimationFrame(() => chart.resize());
+    return () => cancelAnimationFrame(id);
   }, [props, dir, theme, lang]);
 
   return <div ref={ref} style={{ height: props.height ?? 280, width: '100%', cursor: props.onSelect ? 'pointer' : 'default' }} />;

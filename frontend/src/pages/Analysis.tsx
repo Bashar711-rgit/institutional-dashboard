@@ -48,6 +48,7 @@ export default function Analysis() {
   const [busy, setBusy] = useState(false);
   const [drill, setDrill] = useState<{ field: string; value: string; filters: Filter[] } | null>(null);
   const [saveOpen, setSaveOpen] = useState(false);
+  const [initFor, setInitFor] = useState<number | null>(null); // dataset whose column defaults are applied
 
   useEffect(() => { if (!datasetId && datasets.length) setDatasetId(datasets[0].id); }, [datasets, datasetId]);
   useEffect(() => {
@@ -69,6 +70,7 @@ export default function Analysis() {
       setCmpDefault([iso(start), max]);
     }
     setResult(null);
+    setInitFor(ds.id);
   }, [ds]);
   const [cmpDefault, setCmpDefault] = useState<[string, string] | null>(null);
   useEffect(() => {
@@ -99,7 +101,7 @@ export default function Analysis() {
     }
   };
   // Auto-run when the structure of the query changes (filters are applied with the Run button too).
-  useEffect(() => { if (ds && (!groupField || ds.columns.some((c) => c.name === groupField))) void run(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [ds, mode, agg, field, groupField, seriesField, timeField, granularity, page, limit]);
+  useEffect(() => { if (ds && initFor === ds.id) void run(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [initFor, mode, agg, field, groupField, seriesField, timeField, granularity, page, limit]);
 
   const numeric = cols.filter((c) => c.dtype === 'numeric');
   const groups = cols.filter((c) => c.dtype !== 'numeric' || c.unique_count! <= 50);

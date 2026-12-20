@@ -193,7 +193,7 @@ export function StatCard({ label, value, sub, icon, tone = 'blue', onClick }: {
       {icon && <span className={clsx('rounded-xl p-2.5', tones[tone])}>{icon}</span>}
       <span className="min-w-0 flex-1">
         <span className="block text-xs font-medium text-slate-500 dark:text-slate-400">{label}</span>
-        <span className="mt-1 block truncate text-2xl font-bold tabular-nums text-slate-800 dark:text-white">{value}</span>
+        <span className="mt-1 block truncate text-xl font-bold tabular-nums sm:text-2xl text-slate-800 dark:text-white">{value}</span>
         {sub && <span className="mt-1 block text-xs text-slate-500">{sub}</span>}
       </span>
     </button>
